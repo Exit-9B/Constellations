@@ -162,10 +162,11 @@ namespace Hooks
 		_SetCastingTimerForCharge(a_caster);
 
 		const auto actor = a_caster->owner;
-		if (!actor)
+		const auto spell = a_caster->currentSpell;
+		if (!actor || !spell)
 			return;
 
-		const auto spellType = a_caster->currentSpell->GetSpellType();
+		const auto spellType = spell->GetSpellType();
 		if (spellType == RE::MagicSystem::SpellType::kStaffEnchantment) {
 #if 0
 			float speedMult = 0.0f;
